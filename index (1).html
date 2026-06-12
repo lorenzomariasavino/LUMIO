@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIO — Wellness & Movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rust: #6B2A12;
+    --rust-light: #8B3A1A;
+    --rust-pale: #F5EDE8;
+    --sand: #EDE3D8;
+    --sand-dark: #D6C9B8;
+    --warm-white: #FAF7F3;
+    --stone: #4A3728;
+    --stone-light: #7A6558;
+    --body: #3D2E26;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--warm-white);
+    color: var(--body);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    mix-blend-mode: normal;
+  }
+
+  nav.scrolled {
+    background: rgba(250, 247, 243, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--sand-dark);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--warm-white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav.scrolled .nav-logo { color: var(--rust); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,247,243,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav.scrolled .nav-links a { color: var(--stone-light); }
+  .nav-links a:hover { color: var(--rust) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--rust);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 7rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(250,247,243,0.55);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--warm-white);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--sand);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(250,247,243,0.7);
+    max-width: 360px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(250,247,243,0.5);
+    color: var(--warm-white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s, border-color 0.3s;
+    align-self: flex-start;
+  }
+
+  .hero-cta:hover {
+    background: rgba(250,247,243,0.12);
+    border-color: rgba(250,247,243,0.8);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Organic texture panel */
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(237,227,216,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 80% 80%, rgba(107,42,18,0.4) 0%, transparent 60%);
+  }
+
+  /* Large ambient circle */
+  .hero-circle {
+    position: absolute;
+    width: 70vmin;
+    height: 70vmin;
+    border-radius: 50%;
+    border: 1px solid rgba(237,227,216,0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-circle-inner {
+    position: absolute;
+    width: 45vmin;
+    height: 45vmin;
+    border-radius: 50%;
+    border: 0.5px solid rgba(237,227,216,0.15);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-word {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: rgba(237,227,216,0.35);
+    letter-spacing: 0.1em;
+  }
+
+  .hero-word:nth-child(3) { top: 22%; left: 20%; }
+  .hero-word:nth-child(4) { top: 48%; left: 55%; }
+  .hero-word:nth-child(5) { bottom: 28%; left: 15%; }
+  .hero-word:nth-child(6) { top: 35%; left: 10%; }
+  .hero-word:nth-child(7) { bottom: 18%; left: 50%; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,247,243,0.35);
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 0.5px;
+    background: rgba(250,247,243,0.3);
+    animation: lineGrow 2s ease-in-out infinite;
+  }
+
+  @keyframes lineGrow {
+    0%, 100% { width: 40px; opacity: 0.3; }
+    50% { width: 60px; opacity: 0.6; }
+  }
+
+  /* PHILOSOPHY STRIP */
+  .philosophy {
+    background: var(--sand);
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .philosophy-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .philosophy-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--stone);
+  }
+
+  .philosophy-quote em { font-style: italic; color: var(--rust); }
+
+  /* SERVICES */
+  .services {
+    padding: 7rem 4rem;
+    background: var(--warm-white);
+  }
+
+  .services-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    border-bottom: 0.5px solid var(--sand-dark);
+    padding-bottom: 1.5rem;
+  }
+
+  .services-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--stone);
+  }
+
+  .services-note {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--sand-dark);
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--rust-pale); }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 3.5rem; right: 3.5rem;
+    height: 1px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-index {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--stone);
+    margin-bottom: 1.2rem;
+  }
+
+  .service-name em { font-style: italic; }
+
+  .service-desc {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--stone-light);
+    max-width: 340px;
+    margin-bottom: 2rem;
+  }
+
+  .service-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .service-detail span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .service-detail span::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 0.5px;
+    background: var(--rust);
+  }
+
+  .service-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: gap 0.2s;
+  }
+
+  .service-link:hover { gap: 1rem; }
+
+  .service-link::after { content: '→'; }
+
+  /* ABOUT STRIP */
+  .about {
+    background: var(--rust);
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-left {}
+
+  .about-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(237,227,216,0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .about-title em { font-style: italic; }
+
+  .about-text {
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: rgba(237,227,216,0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-value {
+    border-top: 0.5px solid rgba(237,227,216,0.2);
+    padding-top: 1.2rem;
+  }
+
+  .about-value-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-value-desc {
+    font-size: 0.82rem;
+    color: rgba(237,227,216,0.55);
+    line-height: 1.7;
+  }
+
+  /* COMMUNITY */
+  .community {
+    background: var(--sand);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+
+  .community-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+
+  .community-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .community-title em { font-style: italic; color: var(--rust); }
+
+  .community-sub {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--stone-light);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+  }
+
+  .community-form {
+    display: flex;
+    gap: 0;
+    max-width: 420px;
+    margin: 0 auto;
+    border: 0.5px solid var(--sand-dark);
+  }
+
+  .community-input {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    background: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--body);
+    outline: none;
+  }
+
+  .community-input::placeholder { color: var(--stone-light); opacity: 0.6; }
+
+  .community-btn {
+    padding: 0.9rem 1.5rem;
+    background: var(--rust);
+    color: var(--warm-white);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .community-btn:hover { background: var(--rust-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--stone);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--sand);
+  }
+
+  .footer-tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: rgba(237,227,216,0.4);
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(237,227,216,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--sand); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 100svh; }
+    .hero-left { padding: 6rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    .scroll-hint { left: 1.5rem; }
+    .philosophy { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 1.5rem; }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 2.5rem 1.5rem; }
+    .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+    .community { padding: 4rem 1.5rem; }
+    .community-form { flex-direction: column; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">LUMIO</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#community">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Wellness &amp; Movement</p>
+    <h1 class="hero-title">Feel your<br>body.<br><em>Trust your<br>movement.</em></h1>
+    <p class="hero-sub">LUMIO is a place where healing and movement meet — bodywork, somatic practice, and the wisdom of dance, held together.</p>
+    <a href="#services" class="hero-cta">Explore offerings</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-circle"></div>
+    <div class="hero-circle-inner"></div>
+    <span class="hero-word">breath</span>
+    <span class="hero-word">presence</span>
+    <span class="hero-word">release</span>
+    <span class="hero-word">ground</span>
+    <span class="hero-word">flow</span>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <p class="philosophy-label">The LUMIO way</p>
+  <p class="philosophy-quote">"Wellness is not a state to reach — it's a <em>relationship</em> you build with your own body, every day."</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <h2 class="services-title">What we offer</h2>
+    <span class="services-note">All sessions by appointment</span>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <p class="service-index">01 — Bodywork</p>
+      <h3 class="service-name">Wellness<br><em>Massage</em></h3>
+      <p class="service-desc">A therapeutic and intuitive touch practice that listens to where your body holds tension — and gently invites it to let go. Not a routine, but a conversation.</p>
+      <div class="service-detail">
+        <span>Deep tissue & myofascial release</span>
+        <span>Somatic awareness</span>
+        <span>60 or 90 minute sessions</span>
+      </div>
+      <a href="#community" class="service-link">Book a session</a>
+    </div>
+
+    <div class="service-card">
+      <p class="service-index">02 — Coaching</p>
+      <h3 class="service-name">Movement<br><em>Coaching</em></h3>
+      <p class="service-desc">Rooted in dance and somatic practice, movement coaching helps you rediscover how your body wants to move — with freedom, intention, and embodied presence.</p>
+      <div class="service-detail">
+        <span>1:1 & small group sessions</span>
+        <span>Dance-based somatic work</span>
+        <span>Online & in person</span>
+      </div>
+      <a href="#community" class="service-link">Start moving</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="about-eyebrow">The practitioner</p>
+    <h2 class="about-title">A dancer.<br>A therapist.<br><em>A guide.</em></h2>
+    <p class="about-text">LUMIO was born from years of moving through stages and healing rooms — two worlds that turned out to be the same world. I work with the body as a whole: its memory, its intelligence, its desire to be well.</p>
+    <p class="about-text">This is a growing community. In the future, LUMIO will open to collaborations with artists, movers, and healers who share this vision. For now, it begins here — with you and your body.</p>
+  </div>
+  <div class="about-right">
+    <div class="about-value">
+      <p class="about-value-name">Embodiment</p>
+      <p class="about-value-desc">Every session starts with what is, not what should be. The body is never wrong.</p>
+    </div>
+    <div class="about-value">
+      <p class="about-value-name">Presence</p>
+      <p class="about-value-desc">Full attention in every moment — no protocols, no scripts, only listening.</p>
+    </div>
+    <div class="about-value">
+      <p class="about-value-name">Integration</p>
+      <p class="about-value-desc">Massage and movement are not separate. At LUMIO, they speak to each other.</p>
+    </div>
+    <div class="about-value">
+      <p class="about-value-name">Community</p>
+      <p class="about-value-desc">A space that grows with the people who inhabit it — open, evolving, alive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <p class="community-eyebrow">Stay connected</p>
+  <h2 class="community-title">Join the<br><em>LUMIO</em> circle</h2>
+  <p class="community-sub">Be the first to know about new sessions, workshops, and the artists who will soon join this space. No noise — only what matters.</p>
+  <div class="community-form">
+    <input type="email" class="community-input" placeholder="Your email address">
+    <button class="community-btn">Join</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-logo">LUMIO</p>
+    <p class="footer-tagline" style="margin-top:0.4rem;">Wellness · Movement · Community</p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#community">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+
+</body>
+</html>
